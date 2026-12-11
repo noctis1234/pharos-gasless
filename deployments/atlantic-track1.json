@@ -1,0 +1,16 @@
+{
+  "network": "Pharos Atlantic Testnet",
+  "chainId": 688689,
+  "track": 1,
+  "contract": "FeeCapSponsor",
+  "address": "0xca90b4FDEf20e6B5b00430E3E365C7C39f22E9D6",
+  "deployTxHash": "0x5a55752639876e77e97c67b514d7e3ff29df95fdd8ce4c171b39d5eabb681ce2",
+  "deployBlock": 34254392,
+  "deployer": "0xFe3f7C158B6BDC7b5c2394617DF1FE812a7a2ffF",
+  "deployerRole": "sponsor (pack wallet C)",
+  "fundedWithPHRS": "0.01",
+  "defaultDailyCapPHRS": "0.01",
+  "sponsorQuotaPHRS": "0.1",
+  "deployedAtUTC": "2026-12-09T13:32:38.816Z",
+  "explorer": "https://atlantic.pharosscan.xyz/address/0xca90b4FDEf20e6B5b00430E3E365C7C39f22E9D6"
+}

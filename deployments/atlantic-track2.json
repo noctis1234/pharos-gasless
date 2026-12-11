@@ -1,0 +1,32 @@
+{
+  "network": "Pharos Atlantic Testnet",
+  "chainId": 688689,
+  "track": 2,
+  "token": {
+    "name": "Pharos Test Dollar",
+    "symbol": "pUSD",
+    "decimals": 6,
+    "address": "0x20Ddc876673BCd3C15e084c6B271abde9855162a"
+  },
+  "pool": {
+    "contract": "SimplePool",
+    "address": "0x4b529f49F2b877520E83345849ccb28dBD4F0e5f",
+    "seedPHRS": "0.008",
+    "seedPUSD": "8"
+  },
+  "router": {
+    "contract": "GaslessSwapRouter",
+    "address": "0xF0F69Bc00fbC1CeCC6949F4bBA0e736e8A5D51DA",
+    "deployTxHash": "0x23b0392c6a8f09b17a4ab723957ae2ee1e7209952a1e7626a8201a5b73f05b06",
+    "deployBlock": 34255970,
+    "registry": "0x6971878D08a820dCd2ac83a879752788aDE4F6C5",
+    "sponsorQuotaPHRS": "0.1",
+    "fundedWithPHRS": "0.005",
+    "feePerSwapPHRS": "0.005",
+    "swapInputPHRS": "0.001"
+  },
+  "deployer": "0x6AcF4C81BB20656040C79aBC6BFD56987801E6CD",
+  "deployerRole": "sponsor / owner (pack wallet B)",
+  "deployedAtUTC": "2026-12-09T14:02:34.693Z",
+  "explorer": "https://atlantic.pharosscan.xyz/address/0xF0F69Bc00fbC1CeCC6949F4bBA0e736e8A5D51DA"
+}

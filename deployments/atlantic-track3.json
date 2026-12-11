@@ -1,0 +1,16 @@
+{
+  "network": "Pharos Atlantic Testnet",
+  "chainId": 688689,
+  "track": 3,
+  "contract": "GaslessOnboarding",
+  "address": "0xD93Db5BB7A42673843d677DEEA9eF56167B114ce",
+  "deployTxHash": "0x59fd39cdb148ad7c2efc98368703633ea969b7e016790a4160ced6640b519009",
+  "deployBlock": 34254986,
+  "deployer": "0xFe3f7C158B6BDC7b5c2394617DF1FE812a7a2ffF",
+  "deployerRole": "sponsor (pack wallet C)",
+  "fundedWithPHRS": "0.005",
+  "sponsorQuotaPHRS": "0.1",
+  "feePerActionPHRS": "0.005",
+  "deployedAtUTC": "2026-12-09T13:44:47.285Z",
+  "explorer": "https://atlantic.pharosscan.xyz/address/0xD93Db5BB7A42673843d677DEEA9eF56167B114ce"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "pharos-gasless",
+  "version": "1.0.0",
+  "description": "Pharos Build Gasless Developer Challenge — Track 1 sponsor policy (FeeCapSponsor), Track 2 gasless swap router, Track 3 gasless onboarding with replay protection, plus the shared type-0x53 sponsored-tx sender",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx hardhat test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ethers": "^6.17.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.30.0"
+  }
+}

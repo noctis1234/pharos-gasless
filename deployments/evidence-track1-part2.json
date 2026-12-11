@@ -1,0 +1,26 @@
+{
+  "network": "Pharos Atlantic Testnet",
+  "chainId": 688689,
+  "track": 1,
+  "part": 2,
+  "contract": "0xca90b4FDEf20e6B5b00430E3E365C7C39f22E9D6",
+  "explorerContract": "https://atlantic.pharosscan.xyz/address/0xca90b4FDEf20e6B5b00430E3E365C7C39f22E9D6",
+  "steps": [
+    "contract: 0xca90b4FDEf20e6B5b00430E3E365C7C39f22E9D6",
+    "[snapshot resume (after part 1)] A spentToday=0.01 PHRS, B spentToday=0.005 PHRS, sponsorSpent=0.015 PHRS, A revoked=false",
+    "[step 4] authorize(A, 0.005) tx=0xbe9ab8f46290972c75d5877b565a34e95f1f13cd684361d0982d08d914649257 block=34254499 status=0 (0 = reverted as required) https://atlantic.pharosscan.xyz/tx/0xbe9ab8f46290972c75d5877b565a34e95f1f13cd684361d0982d08d914649257",
+    "[step 4] staticCall revert reason: ProviderError: execution reverted: ",
+    "[snapshot after T1 tx#3 (rejected)] A spentToday=0.01 PHRS, B spentToday=0.005 PHRS, sponsorSpent=0.015 PHRS, A revoked=false",
+    "[step 5] A revoke() tx=0x5b15bdb2e7d85ce62c17db4b911b3242aeb612f830a8e1fcbf38e53495cb805c block=34254509 status=1 https://atlantic.pharosscan.xyz/tx/0x5b15bdb2e7d85ce62c17db4b911b3242aeb612f830a8e1fcbf38e53495cb805c",
+    "[step 6] authorize(A, 0.005) after revoke tx=0x9afa60b83d70123354ce926fafbde785bf6c221335f5349c959f25011bf76f8f block=34254515 status=0 (0 = reverted as required) https://atlantic.pharosscan.xyz/tx/0x9afa60b83d70123354ce926fafbde785bf6c221335f5349c959f25011bf76f8f",
+    "[step 6] staticCall revert reason: ProviderError: execution reverted: ",
+    "[snapshot final] A spentToday=0.01 PHRS, B spentToday=0.005 PHRS, sponsorSpent=0.015 PHRS, A revoked=true"
+  ],
+  "finalSnapshot": {
+    "a": "0.01",
+    "b": "0.005",
+    "sponsorSpent": "0.015",
+    "aRevoked": true
+  },
+  "completedAtUTC": "2026-12-09T13:34:46.382Z"
+}

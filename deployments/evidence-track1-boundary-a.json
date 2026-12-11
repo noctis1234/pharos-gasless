@@ -1,0 +1,29 @@
+{
+  "network": "Pharos Atlantic Testnet",
+  "chainId": 688689,
+  "track": 1,
+  "part": "boundary-A",
+  "contract": "0xca90b4FDEf20e6B5b00430E3E365C7C39f22E9D6",
+  "explorerContract": "https://atlantic.pharosscan.xyz/address/0xca90b4FDEf20e6B5b00430E3E365C7C39f22E9D6",
+  "design": "Quota 0.1 PHRS; sponsorSpent already 0.015 from Dec 9 evidence (headroom 0.085), so per-tx amount 0.04 PHRS instead of the spec's 0.05: two 0.04 pass (0.015->0.055->0.095), third 0.04 reverts SponsorQuotaExceeded. Daily caps lifted to 1 PHRS for B and warmup (owner action, same as local test) because 0.04 exceeds the 0.01 default daily cap. A is revoked on this deployment and was not used.",
+  "steps": [
+    "[step 0] fund contract +0.09 PHRS tx=0xee79aadf8cde9547318b41a5f25cc0030e923ccd9c6e15936348afcbcae7e1e2 block=34294857 status=1 gas=22491 https://atlantic.pharosscan.xyz/tx/0xee79aadf8cde9547318b41a5f25cc0030e923ccd9c6e15936348afcbcae7e1e2",
+    "[step 1] setDailyCap(B, 1 PHRS) tx=0xe85809663b977642007ae96ba4237c42ef76ae69a28dc8f8aac8d78c7777e2c8 block=34294867 status=1 gas=45736 https://atlantic.pharosscan.xyz/tx/0xe85809663b977642007ae96ba4237c42ef76ae69a28dc8f8aac8d78c7777e2c8",
+    "[step 2] setDailyCap(warmup, 1 PHRS) tx=0xbcc8e5813456c7f932d317edf96c9cc3aff7c3b43d2ea16dbce592e0d4014b4b block=34294878 status=1 gas=45736 https://atlantic.pharosscan.xyz/tx/0xbcc8e5813456c7f932d317edf96c9cc3aff7c3b43d2ea16dbce592e0d4014b4b",
+    "[step 3] authorize(B, 0.04) #1 tx=0x637f4f3dbbf00fa0461c6500dfb92dfc18c82e815e16faf890fd2b4372a47fa6 block=34294887 status=1 gas=46706 https://atlantic.pharosscan.xyz/tx/0x637f4f3dbbf00fa0461c6500dfb92dfc18c82e815e16faf890fd2b4372a47fa6",
+    "[step 4] authorize(B, 0.04) #2 tx=0xf5abb0e2045b7b1bd28b021dab8ceb0a3a7fbf778bac0a5288b79c9659932480 block=34294898 status=1 gas=43983 https://atlantic.pharosscan.xyz/tx/0xf5abb0e2045b7b1bd28b021dab8ceb0a3a7fbf778bac0a5288b79c9659932480",
+    "[snapshot resume (after steps 0-4)] B spentToday=0.08 PHRS, warmup spentToday=0.0 PHRS, sponsorSpent=0.095 PHRS, quota=0.1 PHRS, contractBalance=0.1 PHRS",
+    "[step 5] authorize(warmup, 0.04) tx=0x391cd9c6d3baebcaca364fa11b07c6a2dd332a9a6b88edb6f610be4bfcd650c1 block=34294955 status=0 (0 = reverted as required) gas=33529 gasPrice=1.0 gwei gasCost=0.000033529 PHRS https://atlantic.pharosscan.xyz/tx/0x391cd9c6d3baebcaca364fa11b07c6a2dd332a9a6b88edb6f610be4bfcd650c1",
+    "[snapshot after boundary-A tx #3 (REJECTED, quota)] B spentToday=0.08 PHRS, warmup spentToday=0.0 PHRS, sponsorSpent=0.095 PHRS, quota=0.1 PHRS, contractBalance=0.1 PHRS",
+    "[step 5] rejection reason proven off-chain: SponsorQuotaExceeded(spent=0.095, fee=0.04, quota=0.1), selector 0xa7e38bde",
+    "[final] C balance: 0.012373910998443944 PHRS"
+  ],
+  "finalSnapshot": {
+    "b": "0.08",
+    "warmup": "0.0",
+    "sponsorSpent": "0.095",
+    "quota": "0.1",
+    "contractBalance": "0.1"
+  },
+  "completedAtUTC": "2026-12-10T04:43:56.604Z"
+}

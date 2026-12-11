@@ -1,0 +1,23 @@
+{
+  "network": "Pharos Atlantic Testnet",
+  "chainId": 688689,
+  "track": 2,
+  "mode": "native-0x53 (built, NOT broadcast)",
+  "sender": "0x6AcF4C81BB20656040C79aBC6BFD56987801E6CD",
+  "payer": "0xF0F69Bc00fbC1CeCC6949F4bBA0e736e8A5D51DA",
+  "router": "0xF0F69Bc00fbC1CeCC6949F4bBA0e736e8A5D51DA",
+  "senderDigest": "0x8a26b35cac2315314b702163da42577946cb2ddfb3251d01dbe8691b789afedf",
+  "rawTx": "0x53f8ec830a82310e8084773594008307a12094f0f69bc00fbc1cecc6949f4bba0e736e8a5d51da87038d7ea4c68000b864a32fc6c30000000000000000000000006acf4c81bb20656040c79abc6bfd56987801e6cd0000000000000000000000000000000000000000000000000000000000055bb30000000000000000000000000000000000000000000000000011c37937e08000c094f0f69bc00fbc1cecc6949f4bba0e736e8a5d51da8080a00865d46996d643bf4215f8121d9dd72b801e7cf470bf6e8c8af7a189b5292126a07ebe1ad44e8f8ac1ddf589c8f65eb0862a3532c6a925cc2f0e77b8bf2da0fbea",
+  "txHash": "0xffea389e463b9c8a5d94357cf3d8977357866f7003b4ad0638fa739c8d0806d4",
+  "preflight": {
+    "reason": "InsufficientLockedFunds",
+    "reservationPHRS": "0.001"
+  },
+  "vault": {
+    "lockedPHRS": "0.0",
+    "maxGasPriceGwei": 2,
+    "waterLevelPHRS": "40.0",
+    "waterLevelMet": false
+  },
+  "builtAtUTC": "2026-12-09T14:13:39.911Z"
+}

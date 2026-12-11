@@ -1,0 +1,32 @@
+{
+  "network": "Pharos Atlantic Testnet",
+  "chainId": 688689,
+  "track": 3,
+  "part": 2,
+  "contract": "0xD93Db5BB7A42673843d677DEEA9eF56167B114ce",
+  "explorerContract": "https://atlantic.pharosscan.xyz/address/0xD93Db5BB7A42673843d677DEEA9eF56167B114ce",
+  "steps": [
+    "contract: 0xD93Db5BB7A42673843d677DEEA9eF56167B114ce (https://atlantic.pharosscan.xyz/address/0xD93Db5BB7A42673843d677DEEA9eF56167B114ce)",
+    "sponsor/relayer C: 0xFe3f7C158B6BDC7b5c2394617DF1FE812a7a2ffF | new user (warmup): 0x89b64d664546111BC3593b13eBCB34924a1483ee | A: 0x22e5bB417f3294CaD520079D9bDa703D36D20ea6",
+    "[recover] found 2 SponsoredAction events since deploy block 34254986",
+    "[recover] SponsoredAction user=0x89b64d664546111BC3593b13eBCB34924a1483ee nonce=0 fee=0.005 PHRS sponsorSpent=0.005 PHRS tx=0x4f9d1b19e70234526fbd45efca50d8a78e0d6ee248a80ad15d6e7600002c4fdf block=34255020 status=1 gas=192046 https://atlantic.pharosscan.xyz/tx/0x4f9d1b19e70234526fbd45efca50d8a78e0d6ee248a80ad15d6e7600002c4fdf",
+    "[recover] SponsoredAction user=0x22e5bB417f3294CaD520079D9bDa703D36D20ea6 nonce=0 fee=0.005 PHRS sponsorSpent=0.01 PHRS tx=0x5d00593730c38a0c0796ba5cf58533d0b21b199870bb8b7c06d9f0ec4ffef3a8 block=34255028 status=1 gas=174926 https://atlantic.pharosscan.xyz/tx/0x5d00593730c38a0c0796ba5cf58533d0b21b199870bb8b7c06d9f0ec4ffef3a8",
+    "[step 1] executeSignedAction(warmup, onboard, nonce 0) tx=0x4f9d1b19e70234526fbd45efca50d8a78e0d6ee248a80ad15d6e7600002c4fdf block=34255020 status=1 https://atlantic.pharosscan.xyz/tx/0x4f9d1b19e70234526fbd45efca50d8a78e0d6ee248a80ad15d6e7600002c4fdf",
+    "[step 2] executeSignedAction(A, onboard, nonce 0) tx=0x5d00593730c38a0c0796ba5cf58533d0b21b199870bb8b7c06d9f0ec4ffef3a8 block=34255028 status=1 (boundary B: second concurrent sponsored action) https://atlantic.pharosscan.xyz/tx/0x5d00593730c38a0c0796ba5cf58533d0b21b199870bb8b7c06d9f0ec4ffef3a8",
+    "[snapshot resume (after part 1)] warmup onboarded=true nonce=1 onchainTxCount=0 | A onboarded=true nonce=1 | sponsorSpent=0.01 PHRS",
+    "[step 3] REPLAY executeSignedAction(warmup, nonce 0) tx=0x050db7215da10491db18031223ab0c4e4c1489028862b355f949abbbc9373414 block=34255123 status=0 gas=29480 (0 = reverted as required) https://atlantic.pharosscan.xyz/tx/0x050db7215da10491db18031223ab0c4e4c1489028862b355f949abbbc9373414",
+    "[step 3] staticCall revert reason: ProviderError: execution reverted: ",
+    "[snapshot after replay (rejected)] warmup onboarded=true nonce=1 onchainTxCount=0 | A onboarded=true nonce=1 | sponsorSpent=0.01 PHRS",
+    "[step 4] REPLAY executeSignedAction(A, nonce 0) tx=0x46f5053fd06a76f07f04e9a18cda9ed550deafe9a0febb224241fc2c96df9afe block=34255134 status=0 gas=29480 (0 = reverted as required) https://atlantic.pharosscan.xyz/tx/0x46f5053fd06a76f07f04e9a18cda9ed550deafe9a0febb224241fc2c96df9afe",
+    "[snapshot final] warmup onboarded=true nonce=1 onchainTxCount=0 | A onboarded=true nonce=1 | sponsorSpent=0.01 PHRS"
+  ],
+  "finalSnapshot": {
+    "warmupOnboarded": true,
+    "warmupNonce": "1",
+    "warmupOnchainTxCount": 0,
+    "aOnboarded": true,
+    "aNonce": "1",
+    "sponsorSpent": "0.01"
+  },
+  "completedAtUTC": "2026-12-09T13:47:21.194Z"
+}

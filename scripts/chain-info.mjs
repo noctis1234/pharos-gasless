@@ -1,0 +1,11 @@
+import { JsonRpcProvider, formatUnits } from 'ethers';
+const p = new JsonRpcProvider('https://atlantic.dplabs-internal.com', 688689);
+const feeData = await p.getFeeData();
+const gp = feeData.gasPrice ?? feeData.maxFeePerGas;
+console.log('gasPrice:', formatUnits(gp, 'gwei'), 'gwei =', gp.toString(), 'wei');
+console.log('maxFeePerGas:', feeData.maxFeePerGas ? formatUnits(feeData.maxFeePerGas, 'gwei') + ' gwei' : 'n/a');
+console.log('maxPriorityFeePerGas:', feeData.maxPriorityFeePerGas ? formatUnits(feeData.maxPriorityFeePerGas, 'gwei') + ' gwei' : 'n/a');
+console.log('21000 gas costs:', formatUnits(gp * 21000n, 18), 'PHRS');
+console.log('100000 gas costs:', formatUnits(gp * 100000n, 18), 'PHRS');
+console.log('5,000,000 gas costs:', formatUnits(gp * 5000000n, 18), 'PHRS');
+process.exit(0);

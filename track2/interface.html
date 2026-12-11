@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gasless Swap — Pharos Atlantic (Track 2)</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #111; }
+  h1 { font-size: 1.4rem; }
+  .card { border: 1px solid #ccc; border-radius: 12px; padding: 1rem; margin: 1rem 0; }
+  label { display: block; margin: .5rem 0 .25rem; font-weight: 600; }
+  input { width: 100%; padding: .5rem; font-size: 1rem; box-sizing: border-box; }
+  button { padding: .6rem 1rem; font-size: 1rem; margin-top: .75rem; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  .mono { font-family: ui-monospace, monospace; font-size: .85rem; word-break: break-all; }
+  .ok { color: #067647; } .bad { color: #b42318; } .muted { color: #555; }
+  #log { white-space: pre-wrap; background: #f6f6f6; padding: .75rem; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Gasless Swap — Pharos Atlantic Testnet</h1>
+<p class="muted">Pharos Build Gasless Developer Challenge, Track 2: Gasless Swap Router.
+Swap PHRS for pUSD with the fee sponsored — swap + sponsorship in one transaction.
+Router: <span class="mono" id="routerAddr"></span></p>
+
+<div class="card">
+  <h2>1. Estimate (no wallet needed)</h2>
+  <label for="amountIn">Swap amount (PHRS)</label>
+  <input id="amountIn" type="text" value="0.001" inputmode="decimal">
+  <button id="estimateBtn">Get estimate</button>
+  <p id="estimateOut">—</p>
+</div>
+
+<div class="card">
+  <h2>2. Swap (sponsored)</h2>
+  <button id="connectBtn">Connect wallet (MetaMask)</button>
+  <span id="accountLine" class="mono"></span>
+  <p class="muted">The connected wallet is the swap beneficiary. On this relayer path the
+  connected wallet submits the transaction and pays its gas; the <b>sponsored fee
+  (0.005 PHRS)</b> is charged to the sponsor's quota, not to you. A fully gasless
+  call uses the native type-0x53 flow — see track2/README.md.</p>
+  <button id="swapBtn" disabled>Swap (sponsored)</button>
+  <p id="swapOut">—</p>
+</div>
+
+<div class="card">
+  <h2>3. Result</h2>
+  <div id="log">Nothing yet. Get an estimate, then swap.</div>
+</div>
+
+<p class="muted">Pool: <span class="mono" id="poolAddr"></span> · Token (pUSD):
+<span class="mono" id="tokenAddr"></span> · Explorer:
+<a href="https://atlantic.pharosscan.xyz">atlantic.pharosscan.xyz</a></p>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+(function () {
+  var ROUTER = "0xF0F69Bc00fbC1CeCC6949F4bBA0e736e8A5D51DA";
+  var POOL = "0x4b529f49F2b877520E83345849ccb28dBD4F0e5f";
+  var TOKEN = "0x20Ddc876673BCd3C15e084c6B271abde9855162a";
+  var RPC = "https://atlantic.dplabs-internal.com";
+  var CHAIN_ID = 688689;
+  var EXPLORER = "https://atlantic.pharosscan.xyz";
+  var FEE = ethers.parseEther("0.005"); // sponsored fee per swap
+  var ROUTER_ABI = [
+    "function estimateSwap(uint256 amountIn) view returns (uint256 amountOut, uint256 fee)",
+    "function sponsoredSwap(address user, uint256 minAmountOut, uint256 fee) payable returns (uint256 amountOut)",
+    "function sponsorSpent() view returns (uint256)",
+    "function sponsorQuota() view returns (uint256)"
+  ];
+  var POOL_ABI = [
+    "function reservePHRS() view returns (uint256)",
+    "function reserveToken() view returns (uint256)"
+  ];
+  var TOKEN_ABI = ["function balanceOf(address) view returns (uint256)"];
+
+  document.getElementById("routerAddr").textContent = ROUTER;
+  document.getElementById("poolAddr").textContent = POOL;
+  document.getElementById("tokenAddr").textContent = TOKEN;
+
+  var logEl = document.getElementById("log");
+  var estimateEl = document.getElementById("estimateOut");
+  var swapEl = document.getElementById("swapOut");
+  var readProvider = new ethers.JsonRpcProvider(RPC);
+  var readRouter = new ethers.Contract(ROUTER, ROUTER_ABI, readProvider);
+  var readPool = new ethers.Contract(POOL, POOL_ABI, readProvider);
+  var readToken = new ethers.Contract(TOKEN, TOKEN_ABI, readProvider);
+  var lastQuote = null; // { amountIn, amountOut, fee }
+  var account = null;
+  var signer = null;
+
+  function log(msg) { logEl.textContent += "\n" + msg; }
+  function fmtPHRS(v) { return ethers.formatEther(v); }
+
+  async function estimate() {
+    var raw = document.getElementById("amountIn").value.trim();
+    var amountIn;
+    try { amountIn = ethers.parseEther(raw); } catch (e) {
+      estimateEl.innerHTML = '<span class="bad">Invalid amount.</span>'; return;
+    }
+    if (amountIn <= 0n) { estimateEl.innerHTML = '<span class="bad">Amount must be &gt; 0.</span>'; return; }
+    estimateEl.textContent = "Quoting…";
+    try {
+      var q = await readRouter.estimateSwap(amountIn);
+      var rP = await readPool.reservePHRS();
+      var rT = await readPool.reserveToken();
+      lastQuote = { amountIn: amountIn, amountOut: q[0], fee: q[1] };
+      estimateEl.innerHTML =
+        "You receive: <b>" + (Number(q[0]) / 1e6).toFixed(6) + " pUSD</b><br>" +
+        "Sponsored fee (paid by sponsor, not you): <b>" + fmtPHRS(q[1]) + " PHRS</b><br>" +
+        '<span class="muted">Pool reserves: ' + fmtPHRS(rP) + " PHRS / " +
+        (Number(rT) / 1e6).toFixed(6) + " pUSD</span>";
+      log("estimate: " + raw + " PHRS -> " + (Number(q[0]) / 1e6).toFixed(6) +
+        " pUSD, sponsored fee " + fmtPHRS(q[1]) + " PHRS");
+    } catch (e) {
+      estimateEl.innerHTML = '<span class="bad">Quote failed: ' + e.message + "</span>";
+    }
+  }
+
+  async function connect() {
+    if (!window.ethereum) { alert("MetaMask (or another injected wallet) is required."); return; }
+    var provider = new ethers.BrowserProvider(window.ethereum);
+    var net = await provider.getNetwork();
+    if (Number(net.chainId) !== CHAIN_ID) {
+      try {
+        await window.ethereum.request({ method: "wallet_switchEthereumChain",
+          params: [{ chainId: "0xA8231" }] });
+      } catch (e) {
+        try {
+          await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{
+            chainId: "0xA8231", chainName: "Pharos Atlantic Testnet",
+            nativeCurrency: { name: "PHRS", symbol: "PHRS", decimals: 18 },
+            rpcUrls: [RPC], blockExplorerUrls: [EXPLORER] }] });
+        } catch (e2) { alert("Could not switch to Pharos Atlantic (chain 688689)."); return; }
+      }
+      provider = new ethers.BrowserProvider(window.ethereum);
+    }
+    signer = await provider.getSigner();
+    account = await signer.getAddress();
+    document.getElementById("accountLine").textContent = "Connected: " + account;
+    document.getElementById("swapBtn").disabled = false;
+    log("connected: " + account);
+  }
+
+  async function swap() {
+    if (!lastQuote) { alert("Get an estimate first."); return; }
+    if (!signer || !account) { alert("Connect your wallet first."); return; }
+    swapEl.textContent = "Submitting…";
+    try {
+      var router = new ethers.Contract(ROUTER, ROUTER_ABI, signer);
+      var spentBefore = await readRouter.sponsorSpent();
+      var balBefore = await readToken.balanceOf(account);
+      // minAmountOut = quoted output (exact quote; the pool reverts if it slips).
+      var tx = await router.sponsoredSwap(account, lastQuote.amountOut, FEE,
+        { value: lastQuote.amountIn });
+      swapEl.innerHTML = "Submitted: <a href=\"" + EXPLORER + "/tx/" + tx.hash +
+        "\" target=\"_blank\">" + tx.hash + "</a> — waiting for confirmation…";
+      log("submitted: " + tx.hash);
+      var rc = await tx.wait();
+      var gasCost = rc.gasUsed * (rc.gasPrice || 0n);
+      var spentAfter = await readRouter.sponsorSpent();
+      var balAfter = await readToken.balanceOf(account);
+      var charged = spentAfter - spentBefore;
+      var received = (Number(balAfter - balBefore) / 1e6).toFixed(6);
+      swapEl.innerHTML = rc.status === 1
+        ? '<span class="ok">Success.</span> Received <b>' + received + " pUSD</b>. " +
+          "Sponsored fee charged: <b>" + fmtPHRS(charged) + " PHRS</b>. " +
+          "Gas used: " + rc.gasUsed + " (" + fmtPHRS(gasCost) + " PHRS, paid by submitter). " +
+          '<a href="' + EXPLORER + "/tx/" + tx.hash + '" target="_blank">View on explorer</a>'
+        : '<span class="bad">Transaction reverted (status 0).</span> ' +
+          "The sponsor was charged 0 for this failed swap. " +
+          '<a href="' + EXPLORER + "/tx/" + tx.hash + '" target="_blank">View on explorer</a>';
+      log("confirmed block " + rc.blockNumber + ", status " + rc.status +
+        ", received " + received + " pUSD, sponsored fee charged " +
+        fmtPHRS(charged) + " PHRS, gas " + rc.gasUsed);
+    } catch (e) {
+      swapEl.innerHTML = '<span class="bad">Swap failed: ' + e.message + "</span>";
+      log("swap error: " + e.message);
+    }
+  }
+
+  document.getElementById("estimateBtn").addEventListener("click", estimate);
+  document.getElementById("connectBtn").addEventListener("click", connect);
+  document.getElementById("swapBtn").addEventListener("click", swap);
+  logEl.textContent = "Interface ready. Router " + ROUTER + " (Atlantic 688689).";
+})();
+</script>
+</body>
+</html>
