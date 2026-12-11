@@ -1,0 +1,9 @@
+# Secrets and local build output — never commit.
+.env
+*.env
+node_modules/
+artifacts/
+cache/
+coverage/
+*.log
+.DS_Store
