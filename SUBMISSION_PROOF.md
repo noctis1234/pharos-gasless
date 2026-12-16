@@ -6,7 +6,8 @@
 native gas called PROS in the guide, PHRS in the early docs — same token).
 **Submission form:** https://forms.gle/MZh3wVj4VYKg8qb36
 **Explorer:** https://atlantic.pharosscan.xyz
-**Date:** 2026-12-11 (tracks built Dec 9–10, Step 2 re-proof Dec 11).
+**Date:** 2026-12-16 (tracks built Dec 9–10, Step 2 re-proof Dec 11,
+Track 1 compliant redeploy Dec 16).
 
 **No private keys in this repo.** Keys live only in the author's local
 `.env` (gitignored — see `.gitignore`). Every script reads keys from the
@@ -18,7 +19,7 @@ environment; nothing is hardcoded.
 
 | Track | Deliverable | Contract | Source |
 |---|---|---|---|
-| 1 | Sponsor policy — per-account daily fee cap + revocation for native sponsored txs | FeeCapSponsor `0xca90b4FDEf20e6B5b00430E3E365C7C39f22E9D6` (deploy tx `0x5a5575…81ce2`, block 34254392) | `contracts/FeeCapSponsor.sol`, `track1/` |
+| 1 | Sponsor policy — time-locked per-account fee caps + revocation, compliant ISponsor contract payer | **FeeCapSponsorV2 `0x982adaBfF71d766D45B0493c29F312777B44e12e`** (deploy tx `0xe985ba…e1f3a`, block 34753453); v1 FeeCapSponsor `0xca90b4FDEf20e6B5b00430E3E365C7C39f22E9D6` kept for the Dec 9–10 boundary evidence | `contracts/FeeCapSponsorV2.sol`, `contracts/FeeCapSponsor.sol`, `track1/` |
 | 2 | Preflight tool + gasless swap router — sponsorship and swap in one tx; a failed swap costs the sponsor nothing | GaslessSwapRouter `0xF0F69Bc00fbC1CeCC6949F4bBA0e736e8A5D51DA` (deploy tx `0x23b039…5b06`, block 34255970); pool SimplePool `0x4b529f49F2b877520E83345849ccb28dBD4F0e5f`; token pUSD `0x20Ddc876673BCd3C15e084c6B271abde9855162a` | `contracts/GaslessSwapRouter.sol`, `SimplePool.sol`, `MockToken.sol`, `lib/tx53.cjs`, `track2/` |
 | 3 | Gasless app — EIP-712 one-time signed onboarding actions with replay protection | GaslessOnboarding `0xD93Db5BB7A42673843d677DEEA9eF56167B114ce` (deploy tx `0x59fd39…9009`, block 34254986) | `contracts/GaslessOnboarding.sol`, `track3/` |
 
@@ -26,8 +27,8 @@ Shared: the type-0x53 sponsored-tx sender `lib/tx53.cjs` (14-field RLP,
 sender digest, EOA payer digest with the `0x00` magic byte, `willPay`
 selector `0x1e0cf379`) — see §5 for the one unresolved discrepancy.
 
-Local tests: `npx hardhat test` — **68/68 passing** (10 Track 1 + 24 Track 2
-+ 18 tx53 + 16 Track 3), no regressions.
+Local tests: `npx hardhat test` — **83/83 passing** (10 Track 1 v1 + 15
+Track 1 v2 + 24 Track 2 + 18 tx53 + 16 Track 3), no regressions.
 
 ---
 
@@ -70,6 +71,46 @@ Snapshots: A spent 0.01, B spent 0.005, sponsorSpent 0.015, A revoked =
 true. Rejected attempts consumed no allowance and no quota. Revert reasons
 are proven by the local tests (the Atlantic RPC returns a bare `execution
 reverted` over `eth_call`); the receipts prove the rejections happened.
+
+
+### Track 1 v2 — compliant ISponsor redeploy (live Dec 16)
+
+Code's review of v1 (Dec 16) found it could not hold SponsorRegistry
+funds: no `ISponsor.willPay(PaymentContext)` (0x1e0cf379), no registry
+wrappers (`setMaxGasPrice` / `withdraw` / `claim`), and willPay-rule
+violations (reads `block.timestamp`, writes a global shared
+`sponsorSpent` slot). FeeCapSponsorV2 fixes all three:
+
+- Implements `willPay` (selector 0x1e0cf379) + ERC-165
+  `supportsInterface` (0x01ffc9a7 and 0x1e0cf379 true, 0xffffffff false).
+- Time-locked fee caps without a clock: each user calls
+  `setAllowance(capPerEpoch, validUntilEpoch)`; the operator advances an
+  explicit epoch counter (daily reset + authorization expiry). willPay
+  reads no `block.timestamp`/`block.number`/`blockhash`, makes no
+  external calls, trusts `msg.sender` (`ctx.sender` must equal it), and
+  declines by returning `false`.
+- Writes only the calling sender's own slots (per-sender mapping), so
+  sponsored txs from different senders never serialise. Reserves the
+  worst case `gasLimit * maxFeePerGas` against the cap.
+- Registry wrappers: `setMaxGasPrice`, `lockFunds`, `withdraw` (full
+  balance), `claim`, `sweep` — vault funds can never be trapped.
+
+Live evidence (Atlantic, Dec 16):
+
+| Step | Tx / check | Result |
+|---|---|---|
+| Deploy FeeCapSponsorV2 (solc 0.8.24, Paris, optimizer 200; runtime 3,680 B) | `0xe985ba6aa8ae84db145c02bd0c77cf653e199535dfe8193fcd90041df63e1f3a`, block 34753453 | `0x982adaBfF71d766D45B0493c29F312777B44e12e` |
+| `setMaxGasPrice(10 gwei)` via wrapper | `0x531b293b0ce2a4f2734465df2317740b2083d5d0f8cd9522eab2ac093b2290bd` | registry `maxGasPriceOf` = 10 gwei |
+| B `setAllowance(0.01 PROS, epoch+7)` | `0x51e75560671e92369ac865b1ce3f22faab9ab9fe4742c2c46c2fb0f3abf1e0a2` | authorized |
+| willPay preview, B, gasLimit 100k @10 gwei (worst 0.001) | `eth_call` from B | **true** |
+| willPay preview, B, gasLimit 2M @10 gwei (worst 0.02 > cap) | `eth_call` from B | **false** (over cap) |
+| Warmup authorize → preview → `revoke()` → preview | revoke tx `0x53a3b4e070f42d46ab407b21f70266c6688a57ec1e8c74178bd26a3a491a2d22` | true → **false** after revoke |
+
+Requested tier per Code's Dec 16 guidance: 10 gwei cap / 205 PROS locked.
+A real sponsored tx against the funded vault follows once the lock lands;
+previews above are `eth_call` (no funds locked yet). Machine-readable
+record: `deployments/atlantic-track1-v2.json`. Tests:
+`test/FeeCapSponsorV2.test.js` (15 tests).
 
 ---
 
@@ -215,12 +256,13 @@ Dec 9 evidence above is the template to re-run through it once allowlisted.
 ## 7. Repo structure
 
 ```text
-contracts/          FeeCapSponsor, GaslessOnboarding, GaslessSwapRouter,
-                    SimplePool, MockToken, ISponsor, ISponsorRegistry,
-                    MockSponsorRegistry
+contracts/          FeeCapSponsorV2, FeeCapSponsor, GaslessOnboarding,
+                    GaslessSwapRouter, SimplePool, MockToken, ISponsor,
+                    ISponsorRegistry, MockSponsorRegistry
 lib/                tx53.cjs — shared type-0x53 sender
-test/               FeeCapSponsor (10), GaslessSwapRouter (24),
-                    GaslessOnboarding (16), tx53 (18) — 68/68 passing
+test/               FeeCapSponsor (10), FeeCapSponsorV2 (15),
+                    GaslessSwapRouter (24), GaslessOnboarding (16),
+                    tx53 (18) — 83/83 passing
 scripts/            deploy + evidence scripts per track, build-tx53-track2.js,
                     run-atlantic.mjs (.env runner), diagnostics
 deployments/        deploy receipts + machine-readable evidence JSONs

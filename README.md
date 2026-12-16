@@ -10,7 +10,7 @@ Team: Hoàng Nguyễn — GitHub
 
 | Track | Deliverable | Contract (Atlantic) | Deploy tx / block |
 |---|---|---|---|
-| 1 — EIP-7702-style time-locked fee caps | Sponsor policy: per-account daily cap + revocation | FeeCapSponsor [`0xca90b4FDEf20e6B5b00430E3E365C7C39f22E9D6`](https://atlantic.pharosscan.xyz/address/0xca90b4FDEf20e6B5b00430E3E365C7C39f22E9D6) | [`0x5a5575…81ce2`](https://atlantic.pharosscan.xyz/tx/0x5a55752639876e77e97c67b514d7e3ff29df95fdd8ce4c171b39d5eabb681ce2) / 34254392 |
+| 1 — EIP-7702-style time-locked fee caps | Sponsor policy: compliant ISponsor, per-account epoch cap + expiry + revocation | FeeCapSponsorV2 [`0x982adaBfF71d766D45B0493c29F312777B44e12e`](https://atlantic.pharosscan.xyz/address/0x982adaBfF71d766D45B0493c29F312777B44e12e) (v1 `0xca90…E9D6` kept for Dec 9–10 evidence) | [`0xe985ba…e1f3a`](https://atlantic.pharosscan.xyz/tx/0xe985ba6aa8ae84db145c02bd0c77cf653e199535dfe8193fcd90041df63e1f3a) / 34753453 |
 | 2 — Gasless swap router | Swap router + preflight tool: sponsorship and swap in one tx; failed swap costs the sponsor nothing | GaslessSwapRouter [`0xF0F69Bc00fbC1CeCC6949F4bBA0e736e8A5D51DA`](https://atlantic.pharosscan.xyz/address/0xF0F69Bc00fbC1CeCC6949F4bBA0e736e8A5D51DA) | [`0x23b039…5b06`](https://atlantic.pharosscan.xyz/tx/0x23b0392c6a8f09b17a4ab723957ae2ee1e7209952a1e7626a8201a5b73f05b06) / 34255970 |
 | 3 — Gasless onboarding + replay protection | Gasless app: EIP-712 one-time signed actions, nonce consumed on execution | GaslessOnboarding [`0xD93Db5BB7A42673843d677DEEA9eF56167B114ce`](https://atlantic.pharosscan.xyz/address/0xD93Db5BB7A42673843d677DEEA9eF56167B114ce) | [`0x59fd39…9009`](https://atlantic.pharosscan.xyz/tx/0x59fd39cdb148ad7c2efc98368703633ea969b7e016790a4160ced6640b519009) / 34254986 |
 

@@ -1,0 +1,20 @@
+{
+  "network": "Pharos Atlantic Testnet",
+  "chainId": 688689,
+  "track": 1,
+  "contract": "FeeCapSponsorV2",
+  "address": "0x982adaBfF71d766D45B0493c29F312777B44e12e",
+  "deployTxHash": "0xe985ba6aa8ae84db145c02bd0c77cf653e199535dfe8193fcd90041df63e1f3a",
+  "deployBlock": 34753453,
+  "deployer": "0xFe3f7C158B6BDC7b5c2394617DF1FE812a7a2ffF",
+  "registry": "0x6971878d08a820dcd2ac83a879752788ade4f6c5",
+  "maxGasPriceGwei": "10",
+  "runtimeSizeBytes": 3680,
+  "deployedAtUTC": "2026-12-16T03:51:37.187Z",
+  "explorer": "https://atlantic.pharosscan.xyz/address/0x982adaBfF71d766D45B0493c29F312777B44e12e",
+  "evidence": {
+    "bSetAllowanceTx": "0x51e75560671e92369ac865b1ce3f22faab9ab9fe4742c2c46c2fb0f3abf1e0a2",
+    "warmupRevokeTx": "0x53a3b4e070f42d46ab407b21f70266c6688a57ec1e8c74178bd26a3a491a2d22",
+    "setMaxGasPriceTx": "0x531b293b0ce2a4f2734465df2317740b2083d5d0f8cd9522eab2ac093b2290bd"
+  }
+}
