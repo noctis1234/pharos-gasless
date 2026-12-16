@@ -152,6 +152,26 @@ as submitter. Working swap interface with live estimates:
   **not broadcast** — its preflight returns `InsufficientLockedFunds`
   (router vault holds 0 locked; water level is 40 PROS at the 2 gwei cap).
 
+
+### Tracks 2/3 re-proof through TargetedSponsor (live Dec 16)
+
+Both contracts passed the team's source + deployed-bytecode audit and
+were allowlisted on TargetedSponsor
+(`0x78e4F60a08118F57b63f063bAC296cC38a4adA66`) on Dec 16
+(`sponsoredTarget == true`; allowlist txs `0x222122…f7bad` block 34753575
+and `0x625a9d…33b` block 34753606). Re-proof with TargetedSponsor as the
+0x53 contract payer, same day:
+
+| Step | Tx | Block | Status | Result |
+|---|---|---|---|---|
+| Track 2: B `sponsoredSwap` 0.001 PROS, payer TargetedSponsor | `0xcbf509db5c8b5d5f3dcc25bd2cc0683c2edca42b08fd0d9eef45c759826c6666` | 34754073 | 1 | B balance delta exactly −0.001 PROS (swap value only, gas 0), received 0.000000000000351155 pUSD |
+| Track 3: fresh user `0xF0AF8E6C5fddBC389Cc8a71f11C8cA7ac5d7Cd2f` signed action, relayer A submits, payer TargetedSponsor | `0x5ca4ac57b537d2ef5e9df3449367679e9e826f29802f489eff4a68a490b0ba2b` | 34754079 | 1 | onboarded = true, nonce 0→1, fresh user balance 0 and tx count 0, relayer delta 0 |
+| Track 3 replay: identical signed action resubmitted | `0xa7731fb2817ee7a1e27ba294d7d8787c2e9130b803762c532e49c9c0175d25fa` | 34754087 | 0 | **REJECTED** (`NonceAlreadyUsed`) |
+
+Machine-readable record:
+`deployments/evidence-targeted-sponsor-reproof.json`; script:
+`scripts/evidence-targeted-reproof.js`.
+
 ---
 
 ## 4. Boundaries — Track 3 (GaslessOnboarding)

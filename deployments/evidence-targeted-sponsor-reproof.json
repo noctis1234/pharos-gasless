@@ -1,0 +1,25 @@
+{
+  "dateUTC": "2026-12-16T04:00:33.318Z",
+  "payer": "0x78e4F60a08118F57b63f063bAC296cC38a4adA66",
+  "track2": {
+    "tx": "0xcbf509db5c8b5d5f3dcc25bd2cc0683c2edca42b08fd0d9eef45c759826c6666",
+    "block": 34754073,
+    "status": 1,
+    "gasUsed": "108576",
+    "senderProsDelta": "-0.001",
+    "senderPusdDelta": "0.000000000000351155"
+  },
+  "track3": {
+    "tx": "0x5ca4ac57b537d2ef5e9df3449367679e9e826f29802f489eff4a68a490b0ba2b",
+    "block": 34754079,
+    "status": 1,
+    "gasUsed": "190081",
+    "freshUser": "0xF0AF8E6C5fddBC389Cc8a71f11C8cA7ac5d7Cd2f",
+    "relayerProsDelta": "0.0"
+  },
+  "track3Replay": {
+    "tx": "0xa7731fb2817ee7a1e27ba294d7d8787c2e9130b803762c532e49c9c0175d25fa",
+    "block": 34754087,
+    "status": 0
+  }
+}
