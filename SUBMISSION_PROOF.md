@@ -107,10 +107,27 @@ Live evidence (Atlantic, Dec 16):
 | Warmup authorize → preview → `revoke()` → preview | revoke tx `0x53a3b4e070f42d46ab407b21f70266c6688a57ec1e8c74178bd26a3a491a2d22` | true → **false** after revoke |
 
 Requested tier per Code's Dec 16 guidance: 10 gwei cap / 205 PROS locked.
-A real sponsored tx against the funded vault follows once the lock lands;
-previews above are `eth_call` (no funds locked yet). Machine-readable
-record: `deployments/atlantic-track1-v2.json`. Tests:
+Machine-readable record: `deployments/atlantic-track1-v2.json`. Tests:
 `test/FeeCapSponsorV2.test.js` (15 tests).
+
+### Funded-vault live proof (Dec 17)
+
+Code's source + deployed-bytecode audit passed FeeCapSponsorV2 (exact
+bytecode match) and 205 PROS was locked into SponsorRegistry for it:
+lock tx `0x9204ac3127cd7a226eb01cf3b29d08f2f28a166f142997f4731b7411ebd0de2d`,
+block 34831522; registry read back `lockedBalanceOf` = 205.0 PROS,
+`maxGasPriceOf` = 10 gwei. Real sponsored txs against the funded vault
+(`scripts/evidence-track1-v2-live.js`, record
+`deployments/evidence-track1-v2-live.json`):
+
+| Step | Tx | Block | Status | Result |
+|---|---|---|---|---|
+| Within cap: B (allowance 0.01 PROS/epoch) sponsored tx, payer = FeeCapSponsorV2, gasLimit 100k @10 gwei (reserve 0.001) | `0xb52e72541b22de9cc77277eab5743778ebb47bfb0ac8b03b64664303dc426c8c` | 34832654 | 1 | B balance delta exactly 0; vault paid 0.000054003 PROS (205 → 204.999945997); B `spentThisEpoch` = 0.001 reserved |
+| Over cap: warmup allowance 0.0005 PROS, same reserve 0.001 > cap | `0x35fddd9674482d1922435f2250ab5aaca8eefb4cb90765eb0a7bab6f1ddd2456` | 34832672 | 0 | willPay declined; sender paid own gas 0.000031244 PROS; vault unchanged |
+
+The vault stays locked until judging finishes, per Code's Dec 17 note;
+afterwards remaining PROS returns to Event Treasury
+`0xAD03fE9B8b61a5b8a840F092E993370e214cEC6B`.
 
 ---
 
